@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Rap Trading Card System</title>
+    <style>
+        body {
+            background-color: white;
+            font-family: 'Courier New', monospace;
+            color: black;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            text-decoration: underline;
+            margin-bottom: 20px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+        .card-type {
+            margin-bottom: 30px;
+            border: 2px solid black;
+            padding: 15px;
+        }
+        .card-header {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .color-scheme {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        .features {
+            margin-left: 20px;
+        }
+        .badge-info {
+            background-color: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid black;
+        }
+        .rarity-levels {
+            margin-left: 20px;
+        }
+        .nav-buttons {
+            text-align: center;
+            margin: 30px 0;
+            position: sticky;
+            top: 20px;
+            background-color: white;
+            padding: 15px;
+            border: 2px solid black;
+            z-index: 100;
+        }
+        .nav-btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+        .nav-btn.emcee {
+            background-color: #FFD700;
+            color: black;
+        }
+        .nav-btn.emcee:hover {
+            background-color: #FFC107;
+        }
+        .nav-btn.verse {
+            background-color: #DC143C;
+            color: white;
+        }
+        .nav-btn.verse:hover {
+            background-color: #B71C1C;
+        }
+        .nav-btn.rare {
+            background-color: #9C27B0;
+            color: white;
+        }
+        .nav-btn.rare:hover {
+            background-color: #7B1FA2;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .card-type {
+            display: none;
+        }
+        .card-type.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FLIPTOP TRADING CARD SYSTEM</h1>
+        <div style="text-align: center; margin-bottom: 30px; font-style: italic;">
+            fliptoptradingcards.vercel.app
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn emcee" onclick="showSection('emcee-card')">📇 Emcee Card</button>
+            <button class="nav-btn verse" onclick="showSection('verse-card')">⚔️ Verse Card</button>
+            <button class="nav-btn rare" onclick="showSection('rare-card')">💎 Rare Card</button>
+        </div>
+        
+        <div class="card-type" id="emcee-card">
+            <div class="card-header">EMCEE CARD</div>
+            <div class="color-scheme">Color Scheme: Black, Yellow, and Red | Function: HP</div>
+            <div class="features">
+                • Identity Information Only<br>
+                • Hometown/Representing Location<br>
+                • Music Background<br>
+                • Nickname (if applicable)
+            </div>
+        </div>
+
+        <div class="card-type" id="verse-card">
+            <div class="card-header">VERSE CARD</div>
+            <div class="color-scheme">Color Scheme: Matches Event Poster Colors | Function: ATK</div>
+            <div class="features">
+                • Features Emcee in Specific Battle<br>
+                • Highlights Standout Bar/Moment<br>
+                • Border Treatment:<br>
+                &nbsp;&nbsp;- Tournament Finals: GOLD BORDER<br>
+                &nbsp;&nbsp;- Top 3 Placement: SILVER BORDER<br>
+                &nbsp;&nbsp;- Main Event: AMETHYST METALLIC BORDER<br>
+                &nbsp;&nbsp;- Undercard: BRONZE BORDER<br>
+            </div>
+            
+            <div class="badge-info">
+                <strong>BADGE SYSTEM:</strong><br>
+                • (U23) = Undercard 2023<br>
+                • (M23) = Main Event 2023<br>
+                • (Q23) = Isabuhay Quarters 2023<br>
+                • (QF23) = Quarter Finals<br>
+                • (SF23) = Semi Finals<br>
+                • (F23) = Finals
+            </div>
+        </div>
+
+        <div class="card-type" id="rare-card">
+            <div class="card-header">RARE CARD</div>
+            <div class="color-scheme">Beyond the Battle Theme</div>
+            <div class="features">
+                • Features: Staff, Owners, Organizers, etc.<br>
+                • Event Venues/Locations<br>
+                • Historical Moments/Legendary Battles<br>
+                • Emcee forms (can also appear as Emcee Card or Verse Card)<br>
+                • Power-ups and Special Abilities<br>
+                • Can function as both ATK and HP cards<br>
+            </div>
+            
+            <div class="rarity-levels">
+                <strong>RARITY LEVELS:</strong><br>
+                • Standard: Gold<br>
+                • Elite: Crimson Red<br>
+                • Legendary: Clear Crystal
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all card sections
+            const allCards = document.querySelectorAll('.card-type');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Show the selected section
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.classList.add('active');
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            
+            // Update button states
+            const allButtons = document.querySelectorAll('.nav-btn');
+            allButtons.forEach(btn => {
+                btn.style.opacity = '0.6';
+            });
+            
+            // Highlight active button
+            const activeButton = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeButton) {
+                activeButton.style.opacity = '1';
+            }
+        }
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '1') showSection('emcee-card');
+            if (e.key === '2') showSection('verse-card');
+            if (e.key === '3') showSection('rare-card');
+        });
+        
+        // Initialize - show first card by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('emcee-card');
+        });
+    </script>
+</body>
+</html>
